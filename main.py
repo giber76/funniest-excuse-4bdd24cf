@@ -1,22 +1,24 @@
 """Write one funny excuse for being late to work.
 
-The line pairs a concrete, visual obstacle with a small wordplay payoff:
-the goose acts like a creditor, and the detour becomes the payment.
-It is 98 characters, inside the 140-character cap.
+Revision: the goose now honks like a debt collector at the door and
+accepts the detour as payment — a clearer visual, a sharper payoff,
+and still one line at 106 characters, inside the 140-character cap.
 """
 
 import os
 
 LINE = (
-    "Sorry I'm late \u2014 a goose blocked my way in, stared like I owed "
-    "it money, and I paid with a detour."
+    "Sorry I'm late \u2014 a goose blocked the door, honked like a debt "
+    "collector, and accepted a detour as payment."
 )
 
 
 def main() -> None:
     assert 1 <= len(LINE) <= 140
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    assert "\n" not in LINE
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
 
 
